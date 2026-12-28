@@ -2,245 +2,76 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LCXEET VIDEO AI</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-font-family:Arial,sans-serif;
-background:#080b13;
-color:#fff;
-min-height:100vh;
-}
-header{
-height:75px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 6%;
-border-bottom:1px solid #20283b;
-background:#0c1120;
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
-.logo span{color:#477bff}
-.tag{font-size:11px;color:#9bb5ff}
-.container{max-width:1100px;margin:auto;padding:45px 20px}
-.hero{text-align:center;margin-bottom:35px}
-.hero h1{font-size:35px;margin-bottom:12px}
-.hero h1 span{color:#5285ff}
-.hero p{color:#9ca9bf;font-size:15px;line-height:1.6}
-.panel{
-background:#101726;
-border:1px solid #25334e;
-border-radius:18px;
-padding:25px;
-max-width:760px;
-margin:auto;
-box-shadow:0 15px 50px #0005;
-}
-.panel h2{font-size:21px;margin-bottom:8px}
-.desc{font-size:13px;color:#98a7bd;margin-bottom:22px}
-label{display:block;font-size:13px;color:#d6e0f1;margin-bottom:9px}
-textarea,select,input{
-width:100%;
-background:#080e1a;
-border:1px solid #293955;
-border-radius:10px;
-padding:14px;
-color:white;
-font-size:14px;
-outline:none;
-margin-bottom:20px;
-}
-textarea{height:125px;resize:vertical}
-textarea:focus,select:focus{border-color:#5285ff}
-.grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:15px;
-}
-button{
-width:100%;
-padding:16px;
-border:0;
-border-radius:11px;
-background:linear-gradient(100deg,#3268ed,#7652f5);
-color:white;
-font-weight:bold;
-font-size:16px;
-cursor:pointer;
-}
-button:active{transform:scale(.98)}
-.status{
-display:none;
-margin-top:20px;
-padding:17px;
-background:#0a1424;
-border:1px solid #29436b;
-border-radius:10px;
-color:#b8ceff;
-font-size:13px;
-line-height:1.7;
-}
-.features{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:14px;
-margin-top:30px;
-}
-.feature{
-background:#101726;
-border:1px solid #202e47;
-border-radius:13px;
-padding:19px;
-}
-.feature strong{display:block;margin-bottom:8px;font-size:14px}
-.feature p{font-size:12px;color:#94a4bb;line-height:1.5}
-footer{
-text-align:center;
-padding:35px 15px;
-color:#64748b;
-font-size:12px;
-}
-@media(max-width:600px){
-.hero h1{font-size:27px}
-.container{padding:32px 15px}
-.panel{padding:19px}
-.grid{grid-template-columns:1fr;gap:0}
-.features{grid-template-columns:1fr}
-header{padding:0 18px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b16">
+  <title>LCXEET VIDEO AI</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-<div>
-<div class="logo">LCXEET <span>VIDEO AI</span></div>
-<div class="tag">INTELLIGENCE VIDEO STUDIO</div>
-</div>
-<div style="font-size:12px;color:#7fa4ff">BETA 1.0</div>
-</header>
+  <header>
+    <h1>LCXEET <span>VIDEO AI</span></h1>
+    <p>Crie vídeos incríveis com inteligência artificial.</p>
+  </header>
 
-<main class="container">
+  <main>
+    <section class="container">
+      <h2>Criar novo vídeo</h2>
+      <p>Configure seu projeto para começar.</p>
 
-<section class="hero">
-<h1>Suas ideias viram <span>cinema.</span></h1>
-<p>Crie roteiros, narrações e vídeos com inteligência artificial.<br>
-Tudo em um só lugar.</p>
-</section>
+      <form id="videoForm">
+        <label for="tema">Tema do vídeo</label>
+        <input
+          type="text"
+          id="tema"
+          placeholder="Ex: Os 10 jogos mais jogados do mundo"
+          required
+        >
 
-<section class="panel">
-<h2>🎬 Criar novo vídeo</h2>
-<p class="desc">Configure seu projeto e prepare sua próxima produção.</p>
+        <label for="duracao">Duração</label>
+        <select id="duracao">
+          <option value="1">1 minuto</option>
+          <option value="5">5 minutos</option>
+          <option value="10" selected>10 minutos</option>
+          <option value="15">15 minutos</option>
+          <option value="20">20 minutos</option>
+        </select>
 
-<form id="videoForm">
+        <label for="formato">Formato do vídeo</label>
+        <select id="formato">
+          <option value="16:9">YouTube horizontal (16:9)</option>
+          <option value="9:16">Shorts / Reels (9:16)</option>
+        </select>
 
-<label for="tema">Qual será o tema do vídeo?</label>
-<textarea id="tema" placeholder="Ex: O mistério dos últimos dias antes do Dilúvio..." required></textarea>
+        <label for="voz">Narração</label>
+        <select id="voz">
+          <option value="masculina">Voz masculina</option>
+          <option value="feminina">Voz feminina</option>
+          <option value="sem_narracao">Sem narração</option>
+        </select>
 
-<div class="grid">
-<div>
-<label for="duracao">Duração</label>
-<select id="duracao">
-<option value="5">5 minutos</option>
-<option value="10" selected>10 minutos</option>
-<option value="15">15 minutos</option>
-<option value="20">20 minutos</option>
-</select>
-</div>
+        <label for="estilo">Estilo do vídeo</label>
+        <select id="estilo">
+          <option value="cinematografico">Cinematográfico</option>
+          <option value="documentario">Documentário</option>
+          <option value="gameplay">Games / Gameplay</option>
+          <option value="noticias">Notícias</option>
+          <option value="animado">Animado</option>
+        </select>
 
-<div>
-<label for="formato">Formato</label>
-<select id="formato">
-<option value="16:9">YouTube 16:9</option>
-<option value="9:16">Shorts 9:16</option>
-<option value="1:1">Quadrado 1:1</option>
-</select>
-</div>
+        <button type="submit">PREPARAR MEU VÍDEO</button>
+      </form>
 
-<div>
-<label for="voz">Tipo de narração</label>
-<select id="voz">
-<option>Masculina</option>
-<option>Feminina</option>
-</select>
-</div>
+      <div id="status" class="status" style="display:none;"></div>
+    </section>
+  </main>
 
-<div>
-<label for="estilo">Estilo visual</label>
-<select id="estilo">
-<option>Cinematográfico</option>
-<option>Terror e suspense</option>
-<option>Documentário</option>
-<option>Histórico</option>
-<option>Games</option>
-<option>Notícias</option>
-</select>
-</div>
-</div>
+  <footer>
+    <p>LCXEET VIDEO AI © 2026</p>
+  </footer>
 
-<button type="submit">✦ PREPARAR MEU VÍDEO</button>
-
-</form>
-
-<div class="status" id="status"></div>
-</section>
-
-<section class="features">
-<div class="feature">
-<strong>✍️ Roteiros inteligentes</strong>
-<p>Prepare histórias e roteiros organizados para seus vídeos.</p>
-</div>
-<div class="feature">
-<strong>🎙️ Narração IA</strong>
-<p>Prepare narrações em português para suas produções.</p>
-</div>
-<div class="feature">
-<strong>🎞️ Edição automática</strong>
-<p>Planeje cenas, legendas e montagem dos seus vídeos.</p>
-</div>
-</section>
-
-</main>
-
-<footer>
-LCXEET VIDEO AI © 2026<br>
-Criatividade impulsionada por inteligência artificial.
-</footer>
-
-<script>
-document.getElementById("videoForm").addEventListener("submit",function(e){
-e.preventDefault();
-
-const tema=document.getElementById("tema").value.trim();
-const duracao=document.getElementById("duracao").value;
-const formato=document.getElementById("formato").value;
-const voz=document.getElementById("voz").value;
-const estilo=document.getElementById("estilo").value;
-
-if(!tema)return;
-
-const status=document.getElementById("status");
-status.style.display="block";
-status.innerHTML=
-"<strong>🎬 PROJETO PREPARADO!</strong><br><br>"+
-"Assunto: "+escapeHTML(tema)+"<br>"+
-"Duração desejada: "+duracao+" minutos<br>"+
-"Formato: "+formato+"<br>"+
-"Narração: "+voz+"<br>"+
-"Estilo: "+estilo+"<br><br>"+
-"Esta é a primeira versão da plataforma. A geração real de roteiro, áudio e vídeo será conectada nas próximas etapas.";
-});
-
-function escapeHTML(text){
-return text.replace(/[&<>"']/g,function(c){
-return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-});
-}
-</script>
-
+  <script src="config.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
-
